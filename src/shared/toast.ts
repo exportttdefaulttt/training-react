@@ -1,7 +1,7 @@
 export type ToastType = 'success' | 'error';
 
 export interface ToastMessage {
-    id: number;
+    id: string;
     title: string;
     message: string;
     type: ToastType;

@@ -1,19 +1,17 @@
+import { useAppDispatch, useAppSelector } from '@/store/hooks';
+import { selectSalarySort } from '@/store/selectors';
+import { setSalarySort } from '@/store/actions';
 import { ArrowDown, ArrowUp } from 'lucide-react';
 
-import { useAppDispatch, useAppSelector } from '@/store/hooks';
-import {
-    changeSort,
-    selectSortBy,
-} from '@/store/slices/filtersSlice';
+import './EmployeeSalarySort.scss';
 
-import './EmployeeSort.scss';
+const EmployeeSalarySort = () => {
+    const sortBy = useAppSelector(selectSalarySort);
 
-const EmployeeSort = () => {
     const dispatch = useAppDispatch();
-    const sortBy = useAppSelector(selectSortBy);
 
     const handleSort = (direction: 'asc' | 'desc') => {
-        dispatch(changeSort(sortBy === direction ? 'none' : direction));
+        dispatch(setSalarySort(sortBy === direction ? 'none' : direction));
     };
 
     const sortLabel =
@@ -24,17 +22,17 @@ const EmployeeSort = () => {
           : 'Сортировать по зарплате';
           
     return (
-        <div className="employee-sort">
-            <span className="employee-sort__label">
+        <div className="employee-salary-sort">
+            <span className="employee-salary-sort__label">
                 {sortLabel}
             </span>
 
-            <div className="employee-sort__controls">
+            <div className="employee-salary-sort__controls">
                 <button
                     type="button"
-                    className={`employee-sort__button ${
+                    className={`employee-salary-sort__button ${
                         sortBy === 'asc'
-                            ? 'employee-sort__button--active'
+                            ? 'active'
                             : ''
                     }`}
                     aria-label="Сортировать по возрастанию зарплаты"
@@ -46,9 +44,9 @@ const EmployeeSort = () => {
 
                 <button
                     type="button"
-                    className={`employee-sort__button ${
+                    className={`employee-salary-sort__button ${
                         sortBy === 'desc'
-                            ? 'employee-sort__button--active'
+                            ? 'active'
                             : ''
                     }`}
                     aria-label="Сортировать по убыванию зарплаты"
@@ -62,4 +60,4 @@ const EmployeeSort = () => {
     );
 };
 
-export default EmployeeSort;
+export default EmployeeSalarySort;

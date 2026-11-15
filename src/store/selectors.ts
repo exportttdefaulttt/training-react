@@ -1,30 +1,33 @@
-import { createAppSelector } from "./helpers";
-import { selectAllEmployees } from "./slices/employeesSlice";
-import { selectSearchQuery, selectSortBy } from "./slices/filtersSlice";
+import { createAppSelector } from '@/store/helpers';
+import { filtersSliceSelectors } from '@/store/slices/filtersSlice';
+import { employeesAdapterGetSelectors } from '@/store/slices/employeesSlice';
 
-export const selectFilteredEmployeesBySearchQuery = createAppSelector(
-    [selectAllEmployees, selectSearchQuery],
-    (employees, query) => {
-        return employees.filter(employee => {
-            const fullName = `${employee.firstName} ${employee.lastName}`.toLowerCase();
-            return fullName.includes(query);
-        });
+import type { RootState } from '@/store';
+import type { Statistics } from '@/shared/statistics';
+
+export const {
+    selectAll: selectAllEmployees,
+    selectById: selectEmployeeById,
+    selectTotal: selectTotalEmployees
+} = employeesAdapterGetSelectors<RootState>(state => state.employees);
+
+export const {
+    selectSearchQuery,
+    selectActiveFilter,
+    selectSalarySort
+} = filtersSliceSelectors;
+
+export const selectStatistics = createAppSelector(
+    [selectAllEmployees],
+    (employees): Statistics => {
+        const totalEmployees = employees.length;
+
+        const totalImportantEmployees = totalEmployees && employees.filter(employee => employee.isImportant).length;
+
+        const payrollFund = totalEmployees && employees.reduce((sum, currEmployee) => sum + currEmployee.salary, 0);
+
+        const averageSalary = totalEmployees && Math.round(payrollFund / totalEmployees);
+
+        return { totalEmployees, totalImportantEmployees, payrollFund, averageSalary };
     }
-);
-
-export const selectSortedEmployees = createAppSelector(
-    [selectAllEmployees, selectSortBy],
-    (employees, sortBy) => {
-        if (sortBy === 'none') {
-            return employees;
-        }
-
-        return [...employees].sort((a, b) => {
-            if (sortBy === 'asc') {
-                return a.salary - b.salary;
-            }
-
-            return b.salary - a.salary;
-        });
-    },
 );

@@ -1,32 +1,26 @@
-.add-employee {
-    padding: 24px;
+@use '@/styles/functions' as *;
+@use '@/styles/mixins' as *;
 
-    border-radius: 24px;
-
-              background: var(--surface);
-
-    backdrop-filter: blur(20px);
-
+.add-employee-form {
+    padding: fluid(14px, 24px);
+    border-radius: fluid(14px, 24px);
+    background: var(--surface);
     border: 1px solid var(--border);
 
-}
+    &__title {
+        font-size: fluid(18px, 23px);
+        margin-bottom: rem(8px);
+    }
 
-.section-header {
-    margin-bottom: 24px;
-}
+    &__description {
+        margin-bottom: rem(20px);
+        line-height: 1.6;
+        font-size: rem(16px);
+        color: var(--text-secondary);
 
-.section-header h2 {
-    font-size: 1.4rem;
-}
-
-.section-header p {
-    margin-top: 8px;
-
-    color: var(--text-secondary);
-}
-
-@media (max-width: 768px) {
-    .add-employee {
-        padding: 20px;
+        @include mobile {
+            font-size: rem(14px);
+            line-height: 1.4;
+        }
     }
 }

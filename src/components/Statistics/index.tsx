@@ -1,6 +1,7 @@
 import { useAppSelector } from '@/store/hooks';
-import { selectStatistics } from '@/store/slices/employeesSlice';
+import { selectStatistics } from '@/store/selectors';
 import { STATISTICS_CARDS } from '@/shared/statistics';
+
 import StatisticsCard from '@/components/StatisticsCard';
 
 import './Statistics.scss';

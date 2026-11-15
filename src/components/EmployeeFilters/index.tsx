@@ -1,5 +1,7 @@
 import { useAppSelector, useAppDispatch } from '@/store/hooks';
-import { selectActiveFilter, changeActiveFilter } from '@/store/slices/filtersSlice';
+import { setActiveFilter } from '@/store/actions';
+import { selectActiveFilter } from '@/store/selectors';
+import clsx from 'clsx';
 import { FILTER_BUTTONS } from '@/shared/filters';
 
 import './EmployeeFilters.scss';
@@ -12,15 +14,17 @@ const EmployeeFilters = () => {
 
     const buttons = FILTER_BUTTONS.map(button => {
         const isActive = button.name === activeFilter;
+        const classNames = clsx('employee-filters__button', isActive && 'active');
+
         return (
-            <button key={button.name} type="button" className={isActive ? 'active' : undefined} onClick={() => dispatch(changeActiveFilter(button.name))}>
+            <button key={button.name} type="button" className={classNames} onClick={() => dispatch(setActiveFilter(button.name))}>
                 {button.label}
             </button>
         );
     });
 
     return (
-        <div className="filters">
+        <div className="employee-filters">
             {buttons}
         </div>
     );

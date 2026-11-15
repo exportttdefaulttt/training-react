@@ -1,14 +1,13 @@
+@use '@/styles/functions' as *;
+@use '@/styles/mixins' as *;
+
 .statistics {
     display: grid;
-
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: rem(16px);
 
-    gap: 16px;
-}
-
-
-@media (max-width: 576px) {
-    .statistics {
-        grid-template-columns: 1fr;
+    @include mobile {
+        grid-template-columns: min(100%, 372px);
+        justify-content: center;        
     }
 }

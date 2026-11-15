@@ -2,47 +2,40 @@ import { createSlice, type PayloadAction } from '@reduxjs/toolkit';
 import type { SearchQuery, ActiveFilter, SalarySort } from '@/shared/filters';
 
 interface FiltersState {
-    query: SearchQuery;
+    searchQuery: SearchQuery;
     activeFilter: ActiveFilter;
-    sortBy: SalarySort;
+    salarySort: SalarySort;
 }
 
 const initialState: FiltersState = {
-    query: '',
+    searchQuery: '',
     activeFilter: 'all',
-    sortBy: 'none',
+    salarySort: 'none',
 };
 
 const filtersSlice = createSlice({
 	name: 'filters',
 	initialState,
 	reducers: {
-        changeQuery: {
-            reducer: (state, action: PayloadAction<SearchQuery>) => {
-                state.query = action.payload;
-            },
-            prepare: (searchQuery: SearchQuery) => {
-                return {
-                    payload: searchQuery.trim().toLowerCase()
-                };
-            },
+        setSearchQuery: (state, action: PayloadAction<SearchQuery>) => {
+            state.searchQuery = action.payload;
         },
-        changeSort: (state, action: PayloadAction<SalarySort>) => {
-            state.sortBy = action.payload;
+        setSalarySort: (state, action: PayloadAction<SalarySort>) => {
+            state.salarySort = action.payload;
         },
-        changeActiveFilter: (state, action: PayloadAction<ActiveFilter>) => {
+        setActiveFilter: (state, action: PayloadAction<ActiveFilter>) => {
             state.activeFilter = action.payload;
-        }
+        },
     },
     selectors: {
-        selectSearchQuery: (state) => state.query,
+        selectSearchQuery: (state) => state.searchQuery,
         selectActiveFilter: (state) => state.activeFilter,
-        selectSortBy: (state) => state.sortBy,
+        selectSalarySort: (state) => state.salarySort,
     },
 });
 
-export const { changeQuery, changeSort, changeActiveFilter } = filtersSlice.actions;
+export const filtersSliceActions = filtersSlice.actions;
 
-export const { selectSearchQuery, selectActiveFilter, selectSortBy } = filtersSlice.selectors;
+export const filtersSliceSelectors = filtersSlice.selectors;
 
 export default filtersSlice.reducer;

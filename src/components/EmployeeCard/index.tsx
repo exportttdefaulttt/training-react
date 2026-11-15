@@ -1,108 +1,115 @@
 import { memo } from 'react';
-import { Award, CalendarDays, History, Mail, Pencil, Star, Trash2 } from 'lucide-react';
+import { Award, CalendarDays, History, Pencil, Star, Trash2 } from 'lucide-react';
+import { formatMoney, formatDate } from '@/utils/formatters';
 import clsx from 'clsx';
-import { formatMoney } from '@/utils/formatMoney';
-import { formatDate } from '@/utils/formatDate';
 
 import type { Employee, EmployeeId } from '@/shared/employee';
-import type { ToggleEmployeePayload } from '@/store/slices/employeesSlice';
+import type { ToggleEmployeePropPayload } from '@/store/actions';
 
 import './EmployeeCard.scss';
 
-interface Props extends Employee {
+interface EmployeeCardProps extends Employee {
     onRemove: (id: EmployeeId) => void;
-    onToggle: (payload: ToggleEmployeePayload) => void;
+    onToggle: (payload: ToggleEmployeePropPayload) => void;
     onOpenModal: (id: EmployeeId) => void;
-};
+}
 
-const EmployeeCard = memo(({ 
-    id, firstName, lastName, email, position, salary, isBonus, 
-    isImportant, createdAt, updatedAt, onRemove, onToggle, onOpenModal
-}: Props) => {
-
-    const articleClasses = clsx('employee-card', isBonus && 'employee-card--bonus', isImportant && 'employee-card--important');
+const EmployeeCard = memo(({
+    id,
+    firstName,
+    lastName,
+    position,
+    salary,
+    isBonus,
+    isImportant,
+    createdAt,
+    updatedAt,
+    onRemove,
+    onToggle,
+    onOpenModal,
+}: EmployeeCardProps) => {
+    const articleClasses = clsx(
+        'employee-card',
+        isBonus && 'employee-card_bonus',
+        isImportant && 'employee-card_important',
+    );
 
     const initials = `${firstName[0]}${lastName[0]}`;
 
-    const formatedSalary = formatMoney(salary);
-
     return (
         <article className={articleClasses}>
-
-            <div className="employee-main">
-
-                <div className="employee-header">
-
-                    <div className="avatar">
-                        {initials}
-                    </div>
-
-                    <div className="employee-info">
-
-                        <h3 className="employee-name">
-                            {firstName} {lastName}
-                        </h3>
-
-                        <p className="employee-position">
-                            {position}
-                        </p>
-
-                    </div>
-
+            <div className="employee-card__identity">
+                <div className="employee-card__avatar">
+                    {initials}
                 </div>
 
-                <div className="employee-meta">
+                <div className="employee-card__info">
+                    <h3 className="employee-card__name">
+                        {firstName} {lastName}
+                    </h3>
 
-                    <span className="meta-item">
-                        <Mail size={14} />
-                        <span className="meta-text">
-                            {email}
+                    <p className="employee-card__position">
+                        {position}
+                    </p>
+
+                    <div className="employee-card__meta">
+                        <span className="employee-card__meta-item">
+                            <CalendarDays />
+                            <span>{formatDate(createdAt)}</span>
                         </span>
-                    </span>
 
-                    <span className="meta-item">
-                        <CalendarDays size={14} />
-                        <span className="meta-text">
-                            {formatDate(createdAt)}
-                        </span>
-                    </span>
-
-                    {updatedAt && (
-                        <span className="meta-item">
-                            <History size={14} />
-                            <span className="meta-text">
-                                {formatDate(updatedAt)}
+                        {updatedAt && (
+                            <span className="employee-card__meta-item">
+                                <History />
+                                <span>{formatDate(updatedAt, { showTime: true })}</span>
                             </span>
-                        </span>
-                    )}
-
+                        )}
+                    </div>
                 </div>
-
             </div>
 
-            <div className="employee-side">
-
-                <div className="salary-box">
-                    <span className="salary-label">
+            <div className="employee-card__aside">
+                <div className="employee-card__salary-box">
+                    <span className="employee-card__salary-label">
                         Зарплата
                     </span>
-                    <span className="salary-value">
-                        {formatedSalary}
+
+                    <span className="employee-card__salary-value">
+                        {formatMoney(salary)}
                     </span>
                 </div>
 
-                <div className="employee-actions">
-                    <button onClick={() => onToggle({ id, prop: 'isBonus' })} type="button" className="reward" aria-label="Выдать премию">
-                        <Award size={18} />
+                <div className="employee-card__actions">
+                    <button
+                        type="button"
+                        onClick={() => onToggle({ id, prop: 'isBonus' })}
+                        className="reward"
+                    >
+                        <Award />
                     </button>
-                    <button onClick={() => onToggle({ id, prop: 'isImportant' })} type="button" className="star" aria-label="Важный сотрудник">
-                        <Star size={18} />
+
+                    <button
+                        type="button"
+                        onClick={() => onToggle({ id, prop: 'isImportant' })}
+                        className="star"
+                    >
+                        <Star />
                     </button>
-                    <button onClick={() => onOpenModal(id)} type="button" className="edit" aria-label="Редактировать">
-                        <Pencil size={18} />
+
+                    <button
+                        type="button"
+                        onClick={() => onOpenModal(id)}
+                        className="edit"
+                    >
+                        <Pencil />
                     </button>
-                    <button onClick={() => onRemove(id)} type="button" className="delete" aria-label="Удалить">
-                        <Trash2 size={18} />
+
+                    <button
+                        type="button"
+                        onClick={() => onRemove(id)}
+                        className="delete"
+                    >
+                        <Trash2 />
                     </button>
                 </div>
             </div>

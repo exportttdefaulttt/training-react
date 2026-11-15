@@ -1,0 +1,13 @@
+@use 'sass:math';
+
+@function rem($value, $root-font-size: 16px) {
+    @if math.unit($value) != 'px' {
+        @error 'rem(): значение должно быть в px. Получено: #{$value}';
+    }
+
+    @if math.unit($root-font-size) != 'px' or $root-font-size <= 0px {
+        @error 'rem(): root-font-size должен быть положительным значением в px.';
+    }
+
+    @return math.div($value, $root-font-size) * 1rem;
+}

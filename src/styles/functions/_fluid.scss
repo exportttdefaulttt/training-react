@@ -1,0 +1,51 @@
+@use 'sass:math';
+@use 'rem' as *;
+
+@function fluid(
+    $min,
+    $max,
+    $min-viewport: 320px,
+    $max-viewport: 1240px,
+    $root-font-size: 16px
+) {
+    @each $value in ($min, $max, $min-viewport, $max-viewport, $root-font-size) {
+        @if math.unit($value) != 'px' {
+            @error 'fluid(): все аргументы должны быть в px. Получено: #{$value}';
+        }
+    }
+
+    @if $min-viewport <= 0px or $max-viewport <= $min-viewport {
+        @error 'fluid(): некорректный диапазон ширины экрана.';
+    }
+
+    @if $root-font-size <= 0px {
+        @error 'fluid(): root-font-size должен быть больше 0.';
+    }
+
+    @if $max < $min {
+        @error 'fluid(): максимальное значение не может быть меньше минимального.';
+    }
+
+    $min-rem: rem($min, $root-font-size);
+    $max-rem: rem($max, $root-font-size);
+
+    @if $min == $max {
+        @return $min-rem;
+    }
+
+    $slope: math.div(
+        $max - $min,
+        $max-viewport - $min-viewport
+    );
+
+    $intercept: $min - ($slope * $min-viewport);
+    $intercept-rem: rem($intercept, $root-font-size);
+
+    $slope-vw: $slope * 100;
+
+    @return clamp(
+        #{$min-rem},
+        calc(#{$intercept-rem} + #{$slope-vw}vw),
+        #{$max-rem}
+    );
+}

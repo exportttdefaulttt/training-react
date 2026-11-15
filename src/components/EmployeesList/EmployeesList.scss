@@ -1,5 +1,7 @@
-.employees {
+@use '@/styles/functions' as *;
+
+.employees-list {
     display: flex;
     flex-direction: column;
-    gap: 16px;
+    gap: rem(16px);
 }

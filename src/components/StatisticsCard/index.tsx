@@ -12,7 +12,7 @@ const StatisticsCard = ({ title, value, IconComponent, iconClassName, formatter 
         <div className="stat-card">
             <div className="stat-card__header">
                 <span>{title}</span>
-                <IconComponent className={iconClassName} size={20} />
+                <IconComponent className={iconClassName} />
             </div>
 
             <strong>{formatter ? formatter(value) : value}</strong>

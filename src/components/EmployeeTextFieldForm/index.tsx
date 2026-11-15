@@ -1,6 +1,7 @@
+import clsx from 'clsx';
 import type { ChangeEventHandler, HTMLInputTypeAttribute } from 'react';
 
-import './EmployeeTextField.scss';
+import './EmployeeTextFieldForm.scss';
 
 interface EmployeeTextFieldProps {
     label: string;
@@ -12,26 +13,26 @@ interface EmployeeTextFieldProps {
     onChange: ChangeEventHandler<HTMLInputElement>;
 }
 
-const EmployeeTextField = ({ label, name, type, value, error, readOnly, onChange }: EmployeeTextFieldProps) => {
+const EmployeeTextFieldForm = ({ label, name, type, value, error, readOnly, onChange }: EmployeeTextFieldProps) => {
 
     return (
-        <div className="text-field">
-            <label htmlFor={name}>
+        <div className="employee-text-field-form">
+            <label className="employee-text-field-form__label" htmlFor={name}>
                 {label}
             </label>
 
             <input
+                className={clsx('employee-text-field-form__input', error && 'error')}
                 id={name}
                 name={name}
                 type={type}
                 value={value}
                 readOnly={readOnly}
                 onChange={onChange}
-                className={error ? 'input-error' : undefined}
             />
 
             {error && (
-                <span className="field-error">
+                <span className="employee-text-field-form__error-msg">
                     {error}
                 </span>
             )}
@@ -39,4 +40,4 @@ const EmployeeTextField = ({ label, name, type, value, error, readOnly, onChange
     );
 };
 
-export default EmployeeTextField;
+export default EmployeeTextFieldForm;

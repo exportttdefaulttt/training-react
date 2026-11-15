@@ -1,20 +1,24 @@
-.employee-sort {
+@use '@/styles/functions' as *;
+@use '@/styles/mixins' as *;
+
+.employee-salary-sort {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 12px;
-    min-width: 0;
+    gap: rem(12px);
+    min-width: 268px;
+    flex-shrink: 0;
 
     &__label {
         color: var(--text-secondary, #94a3b8);
-        font-size: 0.875rem;
+        font-size: rem(14px);
         line-height: 1.4;
     }
 
     &__controls {
         display: flex;
         align-items: center;
-        gap: 4px;
+        gap: rem(4px);
         flex-shrink: 0;
     }
 
@@ -24,14 +28,11 @@
 
         width: 34px;
         height: 34px;
-        padding: 0;
 
         color: var(--text-secondary, #94a3b8);
         background: transparent;
         border: 1px solid transparent;
-        border-radius: 8px;
-
-        cursor: pointer;
+        border-radius: rem(8px);
 
         transition:
             color 0.2s ease,
@@ -48,7 +49,7 @@
             outline-offset: 2px;
         }
 
-        &--active {
+        &.active {
             color: #fff;
             background: var(--primary, #8b5cf6);
             border-color: var(--primary, #8b5cf6);

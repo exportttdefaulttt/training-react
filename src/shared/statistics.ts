@@ -1,7 +1,11 @@
 import { Users, UserStar, Wallet, TrendingUp, type LucideIcon } from 'lucide-react';
-import { formatMoney } from '@/utils/formatMoney';
+import { formatMoney } from '@/utils/formatters';
 
-type StatisticsKeys = 'totalEmployees' | 'totalImportantEmployees' | 'payrollFund' | 'averageSalary';
+type StatisticsKeys = 
+    | 'totalEmployees' 
+    | 'totalImportantEmployees' 
+    | 'payrollFund' 
+    | 'averageSalary';
 
 export type Statistics = Record<StatisticsKeys, number>;
 

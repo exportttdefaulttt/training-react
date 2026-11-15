@@ -22,17 +22,13 @@ const Modal = ({ title, children, onClose }: ModalProps) => {
 
     return createPortal(
         <div className="modal" onClick={onClose}>
-            <div
-                className="modal-content"
-                onClick={(e) => e.stopPropagation()}
-            >
-                <div className="modal-header">
-                    <h2>{title}</h2>
-
+            <div className="modal__content" onClick={(e) => e.stopPropagation()}>
+                <div className="modal__header">
+                    <h2 className="modal__title">{title}</h2>
                     <button
                         onClick={onClose}
                         type="button"
-                        className="modal-close"
+                        className="modal__close-btn"
                     >
                         <X size={18}  strokeWidth={3}/>
                     </button>

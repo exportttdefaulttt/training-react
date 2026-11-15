@@ -1,17 +1,18 @@
 import EmployeeSearch from '@/components/EmployeeSearch';
 import EmployeeFilters from '@/components/EmployeeFilters';
-import EmployeeSort from '@/components/EmployeeSort';
+import EmployeeSalarySort from '@/components/EmployeeSalarySort';
+
 import './EmployeesToolbar.scss';
 
 const EmployeesToolbar = () => {
 
     return (
-        <section className="employee-filter">
-            <h2 className="employee-filter__title">Найти сотрудника</h2>
+        <section className="employees-toolbar">
+            <h2 className="employees-toolbar__title">Найти сотрудника</h2>
             <EmployeeSearch />
             <div className="employees-toolbar__controls">
                 <EmployeeFilters />
-                <EmployeeSort />
+                <EmployeeSalarySort />
             </div>
         </section>
     );
