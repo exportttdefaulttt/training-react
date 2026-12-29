@@ -1,19 +1,19 @@
 import { ValidationError } from 'yup';
-import type { EmployeeFormFieldsErrors } from '@/shared/employee';
+import type { EmployeeFormErrors, EmployeeFormFieldName } from '@/shared/employeeForm';
 
-export const getEmployeeFormErrors = (error: ValidationError): EmployeeFormFieldsErrors => {
-    const errors: EmployeeFormFieldsErrors = {};
+export const getEmployeeFormErrors = (error: ValidationError): EmployeeFormErrors => {
+    const errors: EmployeeFormErrors = {};
 
     for (const item of error.inner) {
         const field = item.path;
 
         if (field && field in errors === false && item.message) {
-            errors[field as keyof EmployeeFormFieldsErrors] = item.message;
+            errors[field as EmployeeFormFieldName] = item.message;
         }
     }
 
     if (error.inner.length === 0 && error.path) {
-        errors[error.path as keyof EmployeeFormFieldsErrors] = error.message;
+        errors[error.path as EmployeeFormFieldName] = error.message;
     }
 
     return errors;

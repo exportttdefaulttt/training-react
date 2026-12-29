@@ -1,0 +1,92 @@
+@use '@/styles/functions' as *;
+@use '@/styles/mixins' as *;
+
+.pagination {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: rem(10px) rem(16px);
+    padding-block-start: rem(12px);
+    border-block-start: 1px solid var(--border);
+
+    &__status {
+        color: var(--text-secondary);
+        font-size: rem(14px);
+        font-variant-numeric: tabular-nums;
+
+        strong {
+            color: var(--text);
+            font-weight: 600;
+        }
+    }
+
+    &__navigation {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: flex-end;
+        gap: rem(4px);
+        margin-inline-start: auto;
+
+        @include mobile {
+            gap: rem(3px);
+        }
+    }
+
+    &__button {
+        display: grid;
+        place-items: center;
+        min-width: rem(36px);
+        height: rem(36px);
+        padding-inline: rem(6px);
+        border: 1px solid transparent;
+        border-radius: rem(8px);
+        background: transparent;
+        color: var(--text-secondary);
+        font: inherit;
+        font-size: rem(13px);
+        font-variant-numeric: tabular-nums;
+
+        @include mobile {
+            min-width: rem(28px);
+            height: rem(32px);
+            padding-inline: rem(4px);
+        }
+
+        &_arrow {
+            border-color: var(--border);
+            background: var(--surface);
+        }
+
+        &:enabled:hover:not([aria-current="page"]) {
+            border-color: var(--border);
+            background: rgba(139, 92, 246, .12);
+            color: var(--text);
+        }
+
+        &[aria-current="page"] {
+            border-color: var(--primary);
+            background: rgba(139, 92, 246, .16);
+            color: var(--text);
+            font-weight: 600;
+            cursor: default;
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        &:disabled:not([aria-current="page"]) {
+            opacity: .45;
+            cursor: default;
+        }
+    }
+
+    &__ellipsis {
+        min-width: rem(18px);
+        color: var(--text-secondary);
+        text-align: center;
+    }
+}

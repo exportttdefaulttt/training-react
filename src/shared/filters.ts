@@ -1,16 +1,14 @@
-export type SearchQuery = string;
-
 export type SalarySort = 'none' | 'asc' | 'desc';
 
-export type ActiveFilter = 'all' | 'bonus' | 'important';
+export type EmployeeFilter = 'all' | 'bonus' | 'important';
 
 type FilterButton = {
-    name: ActiveFilter;
+    value: EmployeeFilter;
     label: string;
-}
+};
 
 export const FILTER_BUTTONS: FilterButton[] = [
-    { name: 'all', label: 'Все сотрудники' },
-    { name: 'bonus', label: 'Получат премию' },
-    { name: 'important', label: 'Важные' }
+    { value: 'all', label: 'Все сотрудники' },
+    { value: 'bonus', label: 'Получат премию' },
+    { value: 'important', label: 'Важные' },
 ];

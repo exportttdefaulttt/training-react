@@ -1,23 +1,30 @@
-import { nanoid, type Update } from '@reduxjs/toolkit';
-import type { Employee, EmployeeId, EmployeeFormFields } from '@/shared/employee';
+import { nanoid } from '@reduxjs/toolkit';
+import type { Employee, EmployeeId } from '@/shared/employee';
+import type { EmployeeFormValues } from '@/shared/employeeForm';
 
 type PreparePayload<T> = {
     payload: T;
 }
 
 
-export const prepareAddEmployee = (employeeForm: EmployeeFormFields): PreparePayload<Employee> => ({
-    payload: {
-        id: nanoid(),
-        ...employeeForm,
-        salary: Number(employeeForm.salary),
-        isBonus: false,
-        isImportant: false,
-        createdAt: new Date().toISOString(),
-    }
-});
+export const prepareAddEmployee = (employeeForm: EmployeeFormValues): PreparePayload<Employee> => {
+    const salary = Number(employeeForm.salary);
+    const createdAt = new Date().toISOString();
 
-export const prepareUpdateEmployee = (id: EmployeeId, employeeForm: EmployeeFormFields): PreparePayload<Update<Employee, EmployeeId>> => ({
+    return {
+        payload: {
+            id: nanoid(),
+            ...employeeForm,
+            salary,
+            isBonus: false,
+            isImportant: false,
+            createdAt,
+            history: [{ recordedAt: createdAt, position: employeeForm.position, salary }],
+        },
+    };
+};
+
+export const prepareUpdateEmployee = (id: EmployeeId, employeeForm: EmployeeFormValues) => ({
     payload: {
         id,
         changes: {

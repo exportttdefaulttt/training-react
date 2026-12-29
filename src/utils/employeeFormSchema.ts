@@ -1,19 +1,23 @@
 import * as yup from 'yup';
 
-import type { EmployeeFormFields } from '@/shared/employee';
+import type { EmployeeFormValues } from '@/shared/employeeForm';
 
 const MIN_SALARY = 60_000;
 const MAX_SALARY = 150_000;
 
-export const employeeFormSchema: yup.ObjectSchema<EmployeeFormFields> = yup.object(
+interface EmployeeFormValidationContext {
+    existingSalary?: number;
+}
+
+export const employeeFormSchema: yup.ObjectSchema<EmployeeFormValues, EmployeeFormValidationContext> = yup.object(
     {
-        firstName: yup
+        name: yup
             .string()
             .trim()
             .required('Введите имя сотрудника')
             .min(2, 'Имя должно содержать не менее 2 символов')
             .max(50, 'Имя не должно превышать 50 символов'),
-        lastName: yup
+        surname: yup
             .string()
             .trim()
             .required('Введите фамилию сотрудника')
@@ -26,7 +30,7 @@ export const employeeFormSchema: yup.ObjectSchema<EmployeeFormFields> = yup.obje
             .min(2, 'Должность должна содержать не менее 2 символов')
             .max(100, 'Должность не должна превышать 100 символов'),
         salary: yup
-            .string()
+            .string<string, EmployeeFormValidationContext>()
             .trim()
             .required('Укажите заработную плату')
             .test(
@@ -43,19 +47,21 @@ export const employeeFormSchema: yup.ObjectSchema<EmployeeFormFields> = yup.obje
             .test(
                 'salary-min',
                 `Минимальная заработная плата — ${MIN_SALARY.toLocaleString('ru-RU')} ₽`,
-                (value) => {
-                    if (!value || !Number.isFinite(Number(value))) return true;
+                (value, { options }) => {
+                    const salary = Number(value);
+                    if (!value || !Number.isFinite(salary)) return true;
 
-                    return Number(value) >= MIN_SALARY;
+                    return salary === options.context?.existingSalary || salary >= MIN_SALARY;
                 },
             )
             .test(
                 'salary-max',
                 `Максимальная заработная плата — ${MAX_SALARY.toLocaleString('ru-RU')} ₽`,
-                (value) => {
-                    if (!value || !Number.isFinite(Number(value))) return true;
+                (value, { options }) => {
+                    const salary = Number(value);
+                    if (!value || !Number.isFinite(salary)) return true;
 
-                    return Number(value) <= MAX_SALARY;
+                    return salary === options.context?.existingSalary || salary <= MAX_SALARY;
                 },
             ),
     }

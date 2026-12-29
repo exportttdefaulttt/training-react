@@ -18,6 +18,12 @@
         gap: rem(12px);
         padding-top: rem(20px);
         border-top: 1px solid var(--border);
+
+        @include mobile {
+            flex-wrap: wrap;
+            gap: rem(8px);
+            padding-top: rem(12px);
+        }
     }
 
     &__reset-btn,
@@ -26,6 +32,13 @@
         border-radius: rem(14px);
         font-weight: 600;
         transition: .2s ease;
+
+        @include mobile {
+            min-height: rem(44px);
+            padding: rem(8px) rem(10px);
+            border-radius: rem(10px);
+            line-height: 1.25;
+        }
     }
 
     &__reset-btn {

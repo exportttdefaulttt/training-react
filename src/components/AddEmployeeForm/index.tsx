@@ -1,8 +1,7 @@
 import { useAppDispatch } from '@/store/hooks';
 import { useToast } from '@/hooks/useToast';
 import { addEmployee } from '@/store/actions';
-import { getInitialValuesEmployeeForm } from '@/shared/employee';
-import type { EmployeeFormFields } from '@/shared/employee';
+import { getEmployeeFormInitialValues, type EmployeeFormValues } from '@/shared/employeeForm';
 
 import EmployeeForm from '@/components/EmployeeForm';
 
@@ -14,11 +13,11 @@ const AddEmployeeForm = () => {
 
     const dispatch = useAppDispatch();
 
-    const onAdd = (employeeForm: EmployeeFormFields) => {
+    const onAdd = (employeeForm: EmployeeFormValues) => {
         dispatch(addEmployee(employeeForm));
         showToast(
             'Сотрудник успешно добавлен',
-            `${employeeForm.firstName} ${employeeForm.lastName} добавлен в список сотрудников.`,
+            `${employeeForm.name} ${employeeForm.surname} добавлен в список сотрудников.`,
             'success'
         );
     };
@@ -31,7 +30,7 @@ const AddEmployeeForm = () => {
         );
     };    
 
-    const initialValues = getInitialValuesEmployeeForm();
+    const initialValues = getEmployeeFormInitialValues();
 
     return (
         <section className="add-employee-form">

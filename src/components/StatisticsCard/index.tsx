@@ -1,8 +1,8 @@
-import type { StatisticsCardConfig } from '@/shared/statistics';
+import type { StatisticsCardConfig } from '@/components/Statistics/statisticsCards';
 
 import './StatisticsCard.scss';
 
-interface StatisticsCardProps extends StatisticsCardConfig {
+interface StatisticsCardProps extends Omit<StatisticsCardConfig, 'key'> {
     value: number;
 }
 

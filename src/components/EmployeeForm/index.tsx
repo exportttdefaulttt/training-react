@@ -1,7 +1,12 @@
 import { useRef, useState, type ChangeEvent, type SubmitEvent } from 'react';
 import { ValidationError } from 'yup';
-import { EMPLOYEE_FORM_FIELDS } from '@/shared/employeeFormFields';
-import type { EmployeeFormFields, EmployeeFormFieldsErrors } from '@/shared/employee';
+import {
+    EMPLOYEE_FORM_FIELDS,
+    isFormUnchanged,
+    type EmployeeFormErrors,
+    type EmployeeFormFieldName,
+    type EmployeeFormValues,
+} from '@/shared/employeeForm';
 import EmployeeTextFieldForm from '@/components/EmployeeTextFieldForm';
 import { employeeFormSchema } from '@/utils/employeeFormSchema';
 import { getEmployeeFormErrors } from '@/utils/getEmployeeFormErrors';
@@ -11,34 +16,28 @@ import './EmployeeForm.scss';
 interface EmployeeFormProps {
     submitText: string;
     resetText: string;
-    onSubmit: (employeeForm: EmployeeFormFields) => void;
+    onSubmit: (employeeForm: EmployeeFormValues) => void;
     onSubmitBlocked?: () => void;
-    initialValues: EmployeeFormFields;
-    readOnlyFields?: (keyof EmployeeFormFields)[];
+    initialValues: EmployeeFormValues;
+    existingSalary?: number;
+    readOnlyFields?: EmployeeFormFieldName[];
 }
-
-const isFormUnchanged = (
-    currentValues: EmployeeFormFields,
-    initialValues: EmployeeFormFields
-): boolean => {
-    return (Object.keys(currentValues) as (keyof EmployeeFormFields)[])
-        .every(key => currentValues[key].trim() === initialValues[key].trim());
-};
 
 const EmployeeForm = ({
     submitText,
     resetText,
     initialValues,
+    existingSalary,
     readOnlyFields,
     onSubmit,
     onSubmitBlocked,
 }: EmployeeFormProps) => {
 
-    const [employeeForm, setEmployeeForm] = useState<EmployeeFormFields>(
+    const [employeeForm, setEmployeeForm] = useState<EmployeeFormValues>(
         () => ({ ...initialValues })
     );
 
-    const [employeeFormErrors, setEmployeeFormErrors] = useState<EmployeeFormFieldsErrors>({});
+    const [employeeFormErrors, setEmployeeFormErrors] = useState<EmployeeFormErrors>({});
 
     const hasNotifiedBlockedSubmit = useRef(false);
 
@@ -50,7 +49,7 @@ const EmployeeForm = ({
     };
 
     const handleChange = (event: ChangeEvent<HTMLInputElement>) => {
-        const fieldName = event.target.name as keyof EmployeeFormFields;
+        const fieldName = event.target.name as EmployeeFormFieldName;
 
         setEmployeeForm(form => ({
             ...form,
@@ -84,6 +83,7 @@ const EmployeeForm = ({
         try {
             employeeFormSchema.validateSync(employeeForm, {
                 abortEarly: false,
+                context: { existingSalary },
             });
         } catch (error) {
             if (error instanceof ValidationError) {
@@ -99,7 +99,7 @@ const EmployeeForm = ({
     };
 
     return (
-        <form onSubmit={handleSubmit} className="employee-form">
+        <form onSubmit={handleSubmit} className="employee-form" autoComplete="off">
             {EMPLOYEE_FORM_FIELDS.map(field => (
                 <EmployeeTextFieldForm
                     key={field.name}

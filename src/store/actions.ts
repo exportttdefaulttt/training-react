@@ -4,7 +4,8 @@ import { employeesSliceActions } from '@/store/slices/employeesSlice';
 export const {
     setSearchQuery,
     setActiveFilter,
-    setSalarySort
+    setSalarySort,
+    setEmployeesPage,
 } = filtersSliceActions;
 
 export const {

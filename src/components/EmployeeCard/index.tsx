@@ -6,27 +6,30 @@ import clsx from 'clsx';
 import type { Employee, EmployeeId } from '@/shared/employee';
 import type { ToggleEmployeePropPayload } from '@/store/actions';
 
+import EmployeeAvatar from '@/components/EmployeeAvatar';
+
 import './EmployeeCard.scss';
 
 interface EmployeeCardProps extends Employee {
     onRemove: (id: EmployeeId) => void;
     onToggle: (payload: ToggleEmployeePropPayload) => void;
-    onOpenModal: (id: EmployeeId) => void;
+    onOpenEdit: (id: EmployeeId) => void;
+    onOpenHistory: (id: EmployeeId) => void;
 }
 
 const EmployeeCard = memo(({
     id,
-    firstName,
-    lastName,
+    name,
+    surname,
     position,
     salary,
     isBonus,
     isImportant,
     createdAt,
-    updatedAt,
     onRemove,
     onToggle,
-    onOpenModal,
+    onOpenEdit,
+    onOpenHistory,
 }: EmployeeCardProps) => {
     const articleClasses = clsx(
         'employee-card',
@@ -34,18 +37,14 @@ const EmployeeCard = memo(({
         isImportant && 'employee-card_important',
     );
 
-    const initials = `${firstName[0]}${lastName[0]}`;
-
     return (
         <article className={articleClasses}>
             <div className="employee-card__identity">
-                <div className="employee-card__avatar">
-                    {initials}
-                </div>
+                <EmployeeAvatar name={name} surname={surname} />
 
                 <div className="employee-card__info">
                     <h3 className="employee-card__name">
-                        {firstName} {lastName}
+                        {name} {surname}
                     </h3>
 
                     <p className="employee-card__position">
@@ -58,12 +57,15 @@ const EmployeeCard = memo(({
                             <span>{formatDate(createdAt)}</span>
                         </span>
 
-                        {updatedAt && (
-                            <span className="employee-card__meta-item">
-                                <History />
-                                <span>{formatDate(updatedAt, { showTime: true })}</span>
-                            </span>
-                        )}
+                        <button
+                            type="button"
+                            className="employee-card__history"
+                            aria-haspopup="dialog"
+                            onClick={() => onOpenHistory(id)}
+                        >
+                            <History size={14} aria-hidden="true" />
+                            Показать изменения
+                        </button>
                     </div>
                 </div>
             </div>
@@ -98,8 +100,10 @@ const EmployeeCard = memo(({
 
                     <button
                         type="button"
-                        onClick={() => onOpenModal(id)}
+                        onClick={() => onOpenEdit(id)}
                         className="edit"
+                        aria-label="Редактировать сотрудника"
+                        aria-haspopup="dialog"
                     >
                         <Pencil />
                     </button>

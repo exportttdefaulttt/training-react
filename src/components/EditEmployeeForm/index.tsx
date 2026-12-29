@@ -2,8 +2,8 @@ import { useAppSelector, useAppDispatch } from '@/store/hooks';
 import { useToast } from '@/hooks/useToast';
 import { updateEmployee } from '@/store/actions';
 import { selectEmployeeById } from '@/store/selectors';
-import { getInitialValuesEmployeeForm } from '@/shared/employee';
-import type { EmployeeId, EmployeeFormFields } from '@/shared/employee';
+import type { EmployeeId } from '@/shared/employee';
+import { getEmployeeFormInitialValues, type EmployeeFormValues } from '@/shared/employeeForm';
 
 import EmployeeForm from '@/components/EmployeeForm';
 import Modal from '@/components/Modal';
@@ -19,22 +19,20 @@ const EditEmployeeForm = ({ onCloseModal, selectedId }: EditEmployeeFormProps) =
 
     const { showToast } = useToast();
 
-    const { 
-        id, 
-        firstName,
-        lastName,
-        position,
-        salary
-    } = useAppSelector(state => selectEmployeeById(state, selectedId));
-
+    const employee = useAppSelector(state => selectEmployeeById(state, selectedId));
     const dispatch = useAppDispatch();
 
-    const onSubmit = (employeeForm: EmployeeFormFields) => {
+    if (!employee) return null;
+
+    const { id, name, surname, position, salary } = employee;
+
+
+    const onSubmit = (employeeForm: EmployeeFormValues) => {
         dispatch(updateEmployee(id, employeeForm));
         onCloseModal();
         showToast(
             'Изменения сохранены',
-            `Данные сотрудника ${firstName} ${lastName} успешно обновлены.`,
+            `Данные сотрудника ${name} ${surname} успешно обновлены.`,
             'success'
         );
     };
@@ -47,7 +45,7 @@ const EditEmployeeForm = ({ onCloseModal, selectedId }: EditEmployeeFormProps) =
         );
     };
 
-    const initialValues = getInitialValuesEmployeeForm({ firstName, lastName, position, salary: String(salary) });
+    const initialValues = getEmployeeFormInitialValues({ name, surname, position, salary: String(salary) });
 
     return (
         <Modal onClose={onCloseModal} title="Редактировать сотрудника">
@@ -55,7 +53,8 @@ const EditEmployeeForm = ({ onCloseModal, selectedId }: EditEmployeeFormProps) =
                 submitText="Сохранить изменения"
                 resetText="Сбросить"
                 initialValues={initialValues}
-                readOnlyFields={['firstName', 'lastName']}
+                existingSalary={salary}
+                readOnlyFields={['name', 'surname']}
                 onSubmit={onSubmit}
                 onSubmitBlocked={onSubmitBlocked}
             />

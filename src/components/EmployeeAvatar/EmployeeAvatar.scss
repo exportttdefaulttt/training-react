@@ -1,0 +1,21 @@
+@use '@/styles/functions' as *;
+@use '@/styles/mixins' as *;
+
+.employee-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: rem(50px);
+    height: rem(50px);
+    border-radius: rem(14px);
+    background: var(--primary);
+    color: #fff;
+    font-size: rem(15px);
+    font-weight: 700;
+
+    @include mobile {
+        width: rem(44px);
+        height: rem(44px);
+    }
+}

@@ -13,11 +13,11 @@ const EmployeeFilters = () => {
     const dispatch = useAppDispatch();
 
     const buttons = FILTER_BUTTONS.map(button => {
-        const isActive = button.name === activeFilter;
+        const isActive = button.value === activeFilter;
         const classNames = clsx('employee-filters__button', isActive && 'active');
 
         return (
-            <button key={button.name} type="button" className={classNames} onClick={() => dispatch(setActiveFilter(button.name))}>
+            <button key={button.value} type="button" className={classNames} onClick={() => dispatch(setActiveFilter(button.value))}>
                 {button.label}
             </button>
         );

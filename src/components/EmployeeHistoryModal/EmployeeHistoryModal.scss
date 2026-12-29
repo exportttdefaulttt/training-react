@@ -1,0 +1,87 @@
+@use '@/styles/functions' as *;
+
+.employee-history {
+    display: grid;
+    gap: fluid(20px, 28px);
+
+    &__profile {
+        display: flex;
+        align-items: center;
+        gap: rem(14px);
+        padding-bottom: fluid(14px, 20px);
+        border-bottom: 1px solid var(--border);
+    }
+
+    &__identity {
+        display: grid;
+        gap: rem(4px);
+        overflow-wrap: anywhere;
+
+        h3 {
+            font-size: fluid(16px, 20px);
+        }
+
+        p {
+            color: var(--text-secondary);
+            font-size: rem(14px);
+        }
+    }
+
+    &__chart {
+        display: grid;
+        gap: rem(12px);
+
+        h3 {
+            font-size: rem(15px);
+        }
+    }
+
+    &__entries {
+        display: grid;
+        gap: rem(8px);
+        list-style: none;
+    }
+
+    &__entry {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) max-content;
+        align-items: baseline;
+        gap: rem(5px) rem(10px);
+        padding: fluid(10px, 14px);
+        border: 1px solid var(--border);
+        border-radius: rem(12px);
+        background: rgba(255, 255, 255, .03);
+    }
+
+    &__position {
+        font-size: rem(14px);
+        overflow-wrap: anywhere;
+    }
+
+    &__salary {
+        color: #86efac;
+        font-size: rem(14px);
+        font-variant-numeric: tabular-nums;
+    }
+
+    &__date {
+        grid-column: 1 / -1;
+        color: var(--text-secondary);
+        font-size: rem(12px);
+    }
+
+    &__track {
+        grid-column: 1 / -1;
+        height: rem(6px);
+        margin-top: rem(4px);
+        overflow: hidden;
+        border-radius: rem(8px);
+        background: rgba(139, 92, 246, .18);
+    }
+
+    &__bar {
+        height: 100%;
+        border-radius: inherit;
+        background: var(--primary);
+    }
+}
