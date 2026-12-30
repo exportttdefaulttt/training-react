@@ -1,4 +1,4 @@
-import { ToastProvider } from '@/context/ToastContext';
+import ToastProvider from '@/context/toast/ToastProvider';
 import Header from '@/components/Header';
 import EmployeesToolbar from '@/components/EmployeesToolbar';
 import EmployeesList from '@/components/EmployeesList';

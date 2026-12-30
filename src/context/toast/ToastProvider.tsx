@@ -1,21 +1,14 @@
-import { createContext, useMemo, useState, type ReactNode } from 'react';
+import { useMemo, useState, type ReactNode } from 'react';
 import { nanoid } from '@reduxjs/toolkit';
-
+import { ToastContext, type ToastContextValue } from './ToastContext';
 import ToastsContainer from '@/components/ToastsContainer';
-import type { ToastMessage, ToastType } from '@/shared/toast';
-
-interface ToastContextValue {
-    showToast: (title: string, message: string, type: ToastType) => void;
-    removeToast: (id: string) => void;
-}
-
-export const ToastContext = createContext<ToastContextValue | null>(null);
+import type { ToastMessage, ToastType } from "@/shared/toast";
 
 interface ToastProviderProps {
     children: ReactNode;
 }
 
-export const ToastProvider = ({ children }: ToastProviderProps) => {
+const ToastProvider = ({ children }: ToastProviderProps) => {
     const [toasts, setToasts] = useState<ToastMessage[]>([]);
 
     const value: ToastContextValue = useMemo(() => ({
@@ -35,3 +28,5 @@ export const ToastProvider = ({ children }: ToastProviderProps) => {
         </ToastContext.Provider>
     );
 };
+
+export default ToastProvider;
